@@ -166,6 +166,8 @@
       id: phase.id,
       title: phase.title,
       subtitle: phase.subtitle,
+      resourceUrl: phase.resourceUrl || null,
+      resourceLabel: phase.resourceLabel || null,
       topics: phase.topics.map((t) => ({ ...t, isCustom: false }))
     }));
 
@@ -349,6 +351,10 @@
       phaseCard.className = `phase-card${isExpanded ? ' expanded' : ''}`;
       phaseCard.dataset.phaseId = phase.id;
 
+      const courseLinkHtml = phase.resourceUrl
+        ? `<a href="${escapeHtml(phase.resourceUrl)}" target="_blank" rel="noopener noreferrer" class="phase-course-link">${escapeHtml(phase.resourceLabel || 'Course Link ↗')}</a>`
+        : '';
+
       // Phase Header
       const headerBtn = document.createElement('button');
       headerBtn.type = 'button';
@@ -360,7 +366,10 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
           <div class="phase-titles">
-            <h3 class="phase-title">${escapeHtml(phase.title)}</h3>
+            <div class="phase-title-row">
+              <h3 class="phase-title">${escapeHtml(phase.title)}</h3>
+              ${courseLinkHtml}
+            </div>
             <p class="phase-subtitle">${escapeHtml(phase.subtitle)}</p>
           </div>
         </div>
@@ -373,6 +382,13 @@
           </div>
         </div>
       `;
+
+      const courseLinkEl = headerBtn.querySelector('.phase-course-link');
+      if (courseLinkEl) {
+        courseLinkEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+      }
 
       headerBtn.addEventListener('click', () => {
         const nextExpanded = !phaseCard.classList.contains('expanded');

@@ -1157,6 +1157,8 @@ const ROADMAP_DATA = {
         id: 'py-p2',
         title: "Phase 2: Andrew Ng's Agentic AI Course (Weeks 2–3)",
         subtitle: 'Reflection, Tool Use, Planning, Multi-Agent & Systematic Evals',
+        resourceUrl: 'https://www.deeplearning.ai/courses/agentic-ai',
+        resourceLabel: 'Open Course ↗',
         topics: [
           {
             id: 'py-8',
@@ -1381,6 +1383,8 @@ const ROADMAP_DATA = {
         id: 'py-p4',
         title: 'Phase 4: Google × Kaggle 5-Day Intensive, Guardrails & Production (Weeks 5–6)',
         subtitle: 'MCP, Context Engineering, Memory, Guardrails, Observability & A2A',
+        resourceUrl: 'https://www.kaggle.com/learn-guide/5-day-agents',
+        resourceLabel: 'Open Kaggle Guide ↗',
         topics: [
           {
             id: 'py-29',
