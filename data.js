@@ -60,8 +60,8 @@ const ROADMAP_DATA = {
             day: 4,
             week: 'W1',
             phaseId: 'sd-p1',
-            title: 'Ep 6: Load Balancers & Traffic Distribution Algorithms',
-            task: 'Task: Compare Round Robin, Least Conn, IP Hash.',
+            title: 'Ep 6: SQL vs NoSQL — What, When, and Why',
+            task: 'Task: Pick SQL vs NoSQL for 5 real apps.',
             source: 'Padho with Pratyush',
             isRevision: false
           },
@@ -70,8 +70,8 @@ const ROADMAP_DATA = {
             day: 5,
             week: 'W1',
             phaseId: 'sd-p1',
-            title: 'Ep 7: SQL vs NoSQL — What, When, and Why',
-            task: 'Task: Pick SQL vs NoSQL for 5 real apps.',
+            title: 'Ep 7: Load Balancers & Traffic Distribution Algorithms',
+            task: 'Task: Compare Round Robin, Least Conn, IP Hash.',
             source: 'Padho with Pratyush',
             isRevision: false
           },
@@ -150,7 +150,7 @@ const ROADMAP_DATA = {
             day: 13,
             week: 'W2',
             phaseId: 'sd-p1',
-            title: 'Message Queues in System Design (Producer-Consumer, Async)',
+            title: 'Ep 14: Message Queues in System Design (Producer-Consumer, Async)',
             task: 'Task: Draw async order-processing queue.',
             source: 'Padho with Pratyush',
             isRevision: false
