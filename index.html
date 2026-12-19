@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100-Day System Design &amp; Agentic AI Roadmap Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>LOCAL-FIRST ROADMAP TRACKER</span>
+          </div>
+          <h1 class="site-title">System Design &amp; Agentic AI</h1>
+          <p class="site-subtitle" id="trackSubtitle">
+            Padho with Pratyush, roadmap.sh, HLD Case Studies &amp; AI System Design
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="openAddModalHeaderBtn"
+            title="Add a custom topic or daily study log"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Custom Topic / Daily Log</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="themeToggleBtn"
+            aria-label="Toggle Light/Dark Mode"
+            title="Toggle Light/Dark Mode"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strict 2-Button Pill Switcher -->
+      <nav class="pill-switcher-wrap" aria-label="Roadmap Track Switcher">
+        <div class="pill-switcher" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            class="pill-tab active"
+            id="tabSystemDesign"
+            data-track="systemDesign"
+            aria-selected="true"
+          >
+            System Design (100 Days)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="pill-tab"
+            id="tabPythonAi"
+            data-track="pythonAi"
+            aria-selected="false"
+          >
+            Python &amp; Agentic AI Plan
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Sticky Progress Dashboard -->
+    <section class="dashboard-sticky" aria-label="Progress Dashboard">
+      <div class="dashboard-card">
+        <div class="progress-header">
+          <div class="progress-title-row">
+            <span class="progress-label" id="dashboardTrackLabel">System Design (100 Days) Progress</span>
+            <span class="progress-percentage" id="overallPercent">0.0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBarWrap">
+            <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="stats-pills">
+          <div class="stat-pill">
+            <span class="stat-label">Completed / Total</span>
+            <span class="stat-value mono" id="statCompletedTotal">0 / 100</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Current Streak</span>
+            <span class="stat-value mono" id="statStreak">0 days</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Phase Progress</span>
+            <span class="stat-value mono" id="statPhaseProgress">0 / 7 phases</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Custom Topics Added</span>
+            <span class="stat-value mono" id="statCustomCount">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="controls-bar" aria-label="Search and Filter Topics">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search topics, tasks, sources, or notes..."
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="filter-controls">
+        <div class="filter-pills" role="group" aria-label="Topic Status Filter">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+          <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+          <button type="button" class="filter-pill" data-filter="revision">Revision Days</button>
+          <button type="button" class="filter-pill" data-filter="custom">Custom Added</button>
+        </div>
+
+        <div class="accordion-bulk-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="expandAllBtn">Expand All</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="collapseAllBtn">Collapse All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Curriculum Accordions -->
+    <main class="roadmap-main" id="phasesContainer" aria-live="polite"></main>
+
+    <!-- Subtle Data Backup Bar -->
+    <section class="backup-bar" aria-label="Data Backup and Sync">
+      <div class="backup-bar-inner">
+        <span class="backup-bar-title">Data Backup &amp; Sync</span>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="copyBackupBtn">
+            Copy Backup Code
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="openRestoreBtn">
+            Restore from Code
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">
+            Export JSON
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="openResetBtn">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Progress is saved locally in your browser. Use Copy Backup Code to sync between phone and laptop.</p>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Custom Topic Modal -->
+  <div class="modal-backdrop hidden" id="customTopicModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="customModalTitle">Add Custom Topic / Daily Log</h2>
+        <button type="button" class="modal-close" data-close-modal="customTopicModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="customTopicForm" class="modal-body">
+        <input type="hidden" id="customEditId" value="" />
+
+        <div class="form-group">
+          <label for="customTitleInput">Topic Title <span class="required">*</span></label>
+          <input
+            type="text"
+            id="customTitleInput"
+            required
+            maxlength="140"
+            placeholder="e.g. Deep Dive into Redis Cluster &amp; Gossip Protocol"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customTrackSelect">Track</label>
+            <select id="customTrackSelect">
+              <option value="systemDesign">System Design (100 Days)</option>
+              <option value="pythonAi">Python &amp; Agentic AI Plan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="customPhaseSelect">Phase</label>
+            <select id="customPhaseSelect"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customSourceInput">Source / Tag</label>
+            <input
+              type="text"
+              id="customSourceInput"
+              maxlength="40"
+              placeholder="e.g. Custom, Blog, YouTube, Book"
+              value="Custom"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="customTaskInput">Micro-Task / Deliverable</label>
+            <input
+              type="text"
+              id="customTaskInput"
+              maxlength="160"
+              placeholder="e.g. Implement mini prototype &amp; summarize key takeaways"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customNotesInput">What I Did / Notes</label>
+          <textarea
+            id="customNotesInput"
+            rows="3"
+            placeholder="Log key concepts, links, or diagrams you drew..."
+          ></textarea>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="customCompletedCheck" />
+          <span>Mark as Completed right away</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="customTopicModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="customSubmitBtn">Save Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Restore from Backup Code Modal -->
+  <div class="modal-backdrop hidden" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="restoreModalTitle">Restore Progress from Backup Code</h2>
+        <button type="button" class="modal-close" data-close-modal="restoreModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="restoreForm" class="modal-body">
+        <p class="modal-hint">
+          Paste the base64 backup code generated via <strong>Copy Backup Code</strong> on your other device. This will overwrite your current local progress for both tracks.
+        </p>
+        <div class="form-group">
+          <label for="restoreCodeInput">Backup Code</label>
+          <textarea
+            id="restoreCodeInput"
+            rows="5"
+            required
+            placeholder="Paste base64 backup string here..."
+          ></textarea>
+          <p class="form-error hidden" id="restoreError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="restoreModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Restore State</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="resetModalTitle">Reset All Progress?</h2>
+        <button type="button" class="modal-close" data-close-modal="resetModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">
+          This will clear all completed checkboxes, notes, and custom topics across both tracks in this browser. Consider copying a backup code first.
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="resetModal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
