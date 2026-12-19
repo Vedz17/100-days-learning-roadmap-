@@ -22,6 +22,8 @@ const ROADMAP_DATA = {
         id: 'sd-p1',
         title: 'Phase 1: Padho with Pratyush (Foundations)',
         subtitle: '2 videos/day for Ep 1–5, then 1 video/day from Ep 6 onwards',
+        resourceUrl: 'https://youtube.com/playlist?list=PLCy4-Mb2upaQ&si=kqjzVdutW-oWZVe9',
+        resourceLabel: 'Open Playlist ↗',
         topics: [
           {
             id: 'sd-1',
