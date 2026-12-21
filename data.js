@@ -1533,3 +1533,211 @@ const ROADMAP_DATA = {
     ]
   }
 };
+
+const BEGINNER_PYTHON_PHASES = [
+  {
+    id: 'beg-p1',
+    title: 'Beginner Phase 1: Python Basics to LLM-Ready Python (Weeks 1–2)',
+    subtitle: 'Core Python, Data Structures, JSON, APIs & Pydantic before touching LLMs',
+    topics: [
+      {
+        id: 'beg-1',
+        day: 1,
+        week: 'Pre-W1',
+        phaseId: 'beg-p1',
+        title: 'Python Setup, Variables, Data Types & Basic I/O',
+        task: 'Install Python + VS Code; practice int, float, str, bool & input/print.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-2',
+        day: 2,
+        week: 'Pre-W1',
+        phaseId: 'beg-p1',
+        title: 'Control Flow: if / elif / else, for & while Loops',
+        task: 'Solve 5 loop + conditional logic drills (break, continue, range).',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-3',
+        day: 3,
+        week: 'Pre-W1',
+        phaseId: 'beg-p1',
+        title: 'Functions, Parameters, Return Values & f-strings',
+        task: 'Write reusable functions and build clean prompt-template f-strings.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-4',
+        day: 4,
+        week: 'Pre-W1',
+        phaseId: 'beg-p1',
+        title: 'Lists, Tuples & List Comprehensions',
+        task: 'Filter and transform mock document chunks using list comprehensions.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-5',
+        day: 5,
+        week: 'Pre-W1',
+        phaseId: 'beg-p1',
+        title: 'Dictionaries, Sets & Nested JSON Navigation',
+        task: 'Extract nested LLM API response fields safely using .get() and dict loops.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-6',
+        day: 6,
+        week: 'Pre-W2',
+        phaseId: 'beg-p1',
+        title: 'File I/O (with open), CSV/Text Reading & json.loads/dumps',
+        task: 'Load a local .txt / .json file and parse records cleanly.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-7',
+        day: 7,
+        week: 'Pre-W2',
+        phaseId: 'beg-p1',
+        title: 'Error Handling (try / except / finally) & Logging',
+        task: 'Wrap file & API calls in try/except with clear fallback messages.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-8',
+        day: 8,
+        week: 'Pre-W2',
+        phaseId: 'beg-p1',
+        title: 'Virtual Environments (venv), pip & .env Secrets (python-dotenv)',
+        task: 'Create a clean venv, install packages, and load API keys from .env.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-9',
+        day: 9,
+        week: 'Pre-W2',
+        phaseId: 'beg-p1',
+        title: 'Calling REST APIs (requests / httpx) & Parsing Responses',
+        task: 'Fetch live data from a public REST API and handle HTTP status codes.',
+        source: 'Beginner Python',
+        isRevision: false
+      },
+      {
+        id: 'beg-10',
+        day: 10,
+        week: 'Pre-W2',
+        phaseId: 'beg-p1',
+        title: 'Type Hints, Pydantic BaseModel & Async Basics (async / await)',
+        task: 'Define a Pydantic schema for structured LLM outputs and run an async fetch.',
+        source: 'Beginner Python',
+        isRevision: false
+      }
+    ]
+  },
+  {
+    id: 'beg-p2',
+    title: 'Beginner Phase 2: CampusX — LangChain & RAG (Week 3)',
+    subtitle: 'Models, Prompts, Chains, Vector Stores, Retrievers & End-to-End RAG (Verified in Playlist)',
+    resourceUrl: 'https://www.youtube.com/@campusx-official/playlists',
+    resourceLabel: 'Open CampusX Playlists ↗',
+    topics: [
+      {
+        id: 'beg-11',
+        day: 11,
+        week: 'Pre-W3',
+        phaseId: 'beg-p2',
+        title: 'CampusX LangChain: LLM/Chat Models, Prompt Templates & Structured Output',
+        task: 'Follow CampusX "Generative AI using LangChain" intro videos and test prompts.',
+        source: 'CampusX LangChain',
+        isRevision: false
+      },
+      {
+        id: 'beg-12',
+        day: 12,
+        week: 'Pre-W3',
+        phaseId: 'beg-p2',
+        title: 'CampusX LangChain: Chains, Runnables & Output Parsers',
+        task: 'Build sequential and parallel LCEL runnable chains.',
+        source: 'CampusX LangChain',
+        isRevision: false
+      },
+      {
+        id: 'beg-13',
+        day: 13,
+        week: 'Pre-W3',
+        phaseId: 'beg-p2',
+        title: 'CampusX LangChain: Document Loaders, Text Splitters & Embeddings',
+        task: 'Load PDFs, chunk with RecursiveCharacterTextSplitter, and generate embeddings.',
+        source: 'CampusX LangChain',
+        isRevision: false
+      },
+      {
+        id: 'beg-14',
+        day: 14,
+        week: 'Pre-W3',
+        phaseId: 'beg-p2',
+        title: 'CampusX LangChain: Vector Stores (FAISS / Chroma), Retrievers & RAG Chatbot',
+        task: 'Build the end-to-end RAG chatbot from the CampusX LangChain playlist.',
+        source: 'CampusX LangChain',
+        isRevision: false
+      }
+    ]
+  },
+  {
+    id: 'beg-p3',
+    title: 'Beginner Phase 3: CampusX — LangGraph & Mini Project (Week 4)',
+    subtitle: 'Stateful Workflows, Memory, Tools & Capstone Project before Andrew Ng',
+    resourceUrl: 'https://www.youtube.com/@campusx-official/playlists',
+    resourceLabel: 'Open CampusX Playlists ↗',
+    topics: [
+      {
+        id: 'beg-15',
+        day: 15,
+        week: 'Pre-W4',
+        phaseId: 'beg-p3',
+        title: 'CampusX LangGraph: StateGraph, Sequential & Conditional Workflows',
+        task: 'Follow CampusX "Agentic AI using LangGraph" and build branching graph nodes.',
+        source: 'CampusX LangGraph',
+        isRevision: false
+      },
+      {
+        id: 'beg-16',
+        day: 16,
+        week: 'Pre-W4',
+        phaseId: 'beg-p3',
+        title: 'CampusX LangGraph: Iterative Loops, Persistence & Memory',
+        task: 'Add SQLite/in-memory checkpointing and multi-turn conversation state.',
+        source: 'CampusX LangGraph',
+        isRevision: false
+      },
+      {
+        id: 'beg-17',
+        day: 17,
+        week: 'Pre-W4',
+        phaseId: 'beg-p3',
+        title: 'CampusX LangGraph: Tool Calling, Human-in-the-Loop & RAG Integration',
+        task: 'Connect custom Python tools and add an approval gate inside LangGraph.',
+        source: 'CampusX LangGraph',
+        isRevision: false
+      },
+      {
+        id: 'beg-18',
+        day: 18,
+        week: 'Pre-W4',
+        phaseId: 'beg-p3',
+        title: 'Beginner Capstone Project: PDF RAG Assistant or Multi-Step Research Agent',
+        task: 'Build a small end-to-end project using LangChain RAG + LangGraph and push to GitHub.',
+        source: 'Beginner Project',
+        isRevision: false
+      }
+    ]
+  }
+];

@@ -160,8 +160,8 @@
     <!-- Beginner Context Banner (Shown on Python & Agentic AI Plan tab) -->
     <section class="beginner-banner hidden" id="beginnerBanner" aria-label="Track Context &amp; Beginner Guide">
       <div class="beginner-banner-text">
-        <p class="beginner-banner-title">About This Track</p>
-        <p class="beginner-banner-desc">
+        <p class="beginner-banner-title" id="beginnerBannerTitle">About This Track</p>
+        <p class="beginner-banner-desc" id="beginnerBannerDesc">
           This roadmap was built for <strong>Vedant</strong>, who already has hands-on experience with
           <strong>RAG, LangChain, LangGraph, and Vector Databases</strong>, and is using this plan to master
           <strong>agentic memory, evals, guardrails, and production agent patterns</strong>.
@@ -172,6 +172,9 @@
       <div class="beginner-banner-actions">
         <button type="button" class="btn btn-primary btn-sm" id="openBeginnerModalBtn">
           Beginner? View Prerequisite Path
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="switchToAdvancedBtn">
+          Already have beginner knowledge? Shift to Advanced Roadmap
         </button>
       </div>
     </section>

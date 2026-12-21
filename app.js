@@ -18,6 +18,7 @@
     return {
       activeTrack: 'systemDesign',
       theme: 'dark',
+      beginnerMode: false,
       completed: {
         systemDesign: {},
         pythonAi: {}
@@ -62,6 +63,7 @@
     return {
       activeTrack: raw.activeTrack === 'pythonAi' ? 'pythonAi' : 'systemDesign',
       theme: raw.theme === 'light' ? 'light' : 'dark',
+      beginnerMode: Boolean(raw.beginnerMode),
       completed: {
         systemDesign: isPlainObject(raw.completed?.systemDesign) ? { ...raw.completed.systemDesign } : {},
         pythonAi: isPlainObject(raw.completed?.pythonAi) ? { ...raw.completed.pythonAi } : {}
@@ -155,7 +157,10 @@
     confirmResetBtn: document.getElementById('confirmResetBtn'),
 
     beginnerBanner: document.getElementById('beginnerBanner'),
+    beginnerBannerTitle: document.getElementById('beginnerBannerTitle'),
+    beginnerBannerDesc: document.getElementById('beginnerBannerDesc'),
     openBeginnerModalBtn: document.getElementById('openBeginnerModalBtn'),
+    switchToAdvancedBtn: document.getElementById('switchToAdvancedBtn'),
     beginnerModal: document.getElementById('beginnerModal'),
     addBeginnerStepsBtn: document.getElementById('addBeginnerStepsBtn'),
 
@@ -165,9 +170,17 @@
   // =========================================================================
   // Data Helpers (Dynamic Totals — Never Hardcoded)
   // =========================================================================
+  function getBasePhasesForTrack(trackId) {
+    if (trackId === 'pythonAi' && state.beginnerMode) {
+      const advancedAfterBridge = ROADMAP_DATA.pythonAi.phases.filter((p) => p.id !== 'py-p1');
+      return [...BEGINNER_PYTHON_PHASES, ...advancedAfterBridge];
+    }
+    return ROADMAP_DATA[trackId].phases;
+  }
+
   function getPhasesForTrack(trackId) {
-    const track = ROADMAP_DATA[trackId];
-    const phases = track.phases.map((phase) => ({
+    const basePhases = getBasePhasesForTrack(trackId);
+    const phases = basePhases.map((phase) => ({
       id: phase.id,
       title: phase.title,
       subtitle: phase.subtitle,
@@ -283,6 +296,20 @@
 
     if (els.beginnerBanner) {
       els.beginnerBanner.classList.toggle('hidden', isSD);
+      if (!isSD) {
+        const isBeg = Boolean(state.beginnerMode);
+        els.openBeginnerModalBtn.classList.toggle('hidden', isBeg);
+        els.switchToAdvancedBtn.classList.toggle('hidden', !isBeg);
+        if (isBeg) {
+          els.beginnerBannerTitle.textContent = 'Beginner Roadmap Active';
+          els.beginnerBannerDesc.innerHTML =
+            'Starting with <strong>Python Basics (Weeks 1–2)</strong>, <strong>CampusX LangChain &amp; RAG (Week 3)</strong>, and <strong>CampusX LangGraph + Project (Week 4)</strong> at the top—followed by Andrew Ng\'s Agentic AI &amp; Kaggle Intensive. Stuck? Reach out to Vedant on <strong>@VedzVisuals</strong>.';
+        } else {
+          els.beginnerBannerTitle.textContent = 'About This Track';
+          els.beginnerBannerDesc.innerHTML =
+            'This roadmap was built for <strong>Vedant</strong>, who already has hands-on experience with <strong>RAG, LangChain, LangGraph, and Vector Databases</strong>, and is using this plan to master <strong>agentic memory, evals, guardrails, and production agent patterns</strong>. If you\'re starting from scratch, follow the beginner path first — or reach out to Vedant on <strong>@VedzVisuals</strong> if you\'re stuck or unsure.';
+        }
+      }
     }
 
     els.trackSubtitle.textContent = trackMeta.subtitle;
@@ -598,7 +625,7 @@
   // Custom Topic Modal (Add / Edit / Delete)
   // =========================================================================
   function populatePhaseSelect(trackId, selectedPhaseId) {
-    const phases = ROADMAP_DATA[trackId].phases;
+    const phases = getBasePhasesForTrack(trackId);
     els.customPhaseSelect.innerHTML = '';
 
     phases.forEach((p) => {
@@ -620,7 +647,8 @@
 
   function openCustomModal({ trackId = state.activeTrack, phaseId = null, editTopic = null } = {}) {
     els.customTrackSelect.value = trackId;
-    populatePhaseSelect(trackId, editTopic ? editTopic.phaseId : phaseId || ROADMAP_DATA[trackId].phases[0].id);
+    const defaultPhaseId = getBasePhasesForTrack(trackId)[0]?.id;
+    populatePhaseSelect(trackId, editTopic ? editTopic.phaseId : phaseId || defaultPhaseId);
 
     if (editTopic) {
       els.customModalTitle.textContent = 'Edit Custom Topic';
@@ -941,93 +969,6 @@
     openCustomModal({ trackId: state.activeTrack });
   });
 
-  const BEGINNER_PREREQ_STEPS = [
-    {
-      id: 'beginner-py-1',
-      week: 'Pre-W1',
-      title: 'Python Basics: Variables, Types, Conditionals & Loops',
-      task: 'Practice if/elif/else, for/while loops, and basic input/output drills.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-2',
-      week: 'Pre-W1',
-      title: 'Python Functions, Scope & String Formatting (f-strings)',
-      task: 'Write reusable functions with default args and clean prompt-template f-strings.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-3',
-      week: 'Pre-W1',
-      title: 'Core Data Structures: Lists, Tuples, Sets & Dictionaries',
-      task: 'Master list/dict comprehensions and nested dictionary lookups for JSON payloads.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-4',
-      week: 'Pre-W2',
-      title: 'File I/O, JSON Parsing & Error Handling (try/except)',
-      task: 'Read/write .txt and .json files with context managers and safe .get() extraction.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-5',
-      week: 'Pre-W2',
-      title: 'Virtual Environments (venv), pip & .env Secrets',
-      task: 'Create an isolated venv, manage requirements.txt, and load API keys via python-dotenv.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-6',
-      week: 'Pre-W2',
-      title: 'LLM-Ready Python: REST APIs, Type Hints, Pydantic & Async Basics',
-      task: 'Call an HTTP API with requests/httpx, validate responses with Pydantic, and test async/await.',
-      source: 'Beginner Python'
-    },
-    {
-      id: 'beginner-py-7',
-      week: 'Pre-W3',
-      title: 'CampusX LangChain (Part 1): Models, Prompts, Structured Output & Chains',
-      task: 'Watch CampusX "Generative AI using LangChain" foundations and build runnable chains.',
-      source: 'CampusX LangChain'
-    },
-    {
-      id: 'beginner-py-8',
-      week: 'Pre-W3',
-      title: 'CampusX LangChain (Part 2): Document Loaders, Splitters & Embeddings',
-      task: 'Load PDFs/text, split chunks with RecursiveCharacterTextSplitter, and generate embeddings.',
-      source: 'CampusX LangChain'
-    },
-    {
-      id: 'beginner-py-9',
-      week: 'Pre-W3',
-      title: 'CampusX LangChain (Part 3): Vector Stores (FAISS/Chroma), Retrievers & RAG',
-      task: 'Build an end-to-end RAG chatbot from the CampusX LangChain playlist.',
-      source: 'CampusX LangChain'
-    },
-    {
-      id: 'beginner-py-10',
-      week: 'Pre-W4',
-      title: 'CampusX LangGraph (Part 1): StateGraph, Sequential & Conditional Workflows',
-      task: 'Watch CampusX "Agentic AI using LangGraph" and build stateful graph flows.',
-      source: 'CampusX LangGraph'
-    },
-    {
-      id: 'beginner-py-11',
-      week: 'Pre-W4',
-      title: 'CampusX LangGraph (Part 2): Persistence, Memory, Tool Calling & HITL',
-      task: 'Add checkpoint persistence, tool nodes, and human-in-the-loop interrupts.',
-      source: 'CampusX LangGraph'
-    },
-    {
-      id: 'beginner-py-12',
-      week: 'Pre-W4',
-      title: 'Beginner Capstone Project: PDF RAG Assistant or Multi-Step Agent',
-      task: 'Combine LangChain RAG + Vector DB + LangGraph into a mini project and push to GitHub.',
-      source: 'Beginner Project'
-    }
-  ];
-
   if (els.openBeginnerModalBtn) {
     els.openBeginnerModalBtn.addEventListener('click', () => {
       els.beginnerModal.classList.remove('hidden');
@@ -1037,38 +978,33 @@
   if (els.addBeginnerStepsBtn) {
     els.addBeginnerStepsBtn.addEventListener('click', () => {
       const trackId = 'pythonAi';
-      if (!state.customTopics[trackId]) state.customTopics[trackId] = [];
-      const existingIds = new Set(state.customTopics[trackId].map((t) => t.id));
+      state.beginnerMode = true;
 
-      let addedCount = 0;
-      BEGINNER_PREREQ_STEPS.forEach((step, idx) => {
-        if (!existingIds.has(step.id)) {
-          state.customTopics[trackId].push({
-            id: step.id,
-            day: `B${idx + 1}`,
-            week: step.week,
-            phaseId: CUSTOM_EXTRA_PHASE_ID,
-            title: step.title,
-            task: step.task,
-            source: step.source,
-            isRevision: false
-          });
-          addedCount++;
-        }
-      });
+      // Remove any legacy custom beginner items so there are no duplicates
+      if (Array.isArray(state.customTopics[trackId])) {
+        state.customTopics[trackId] = state.customTopics[trackId].filter(
+          (t) => !String(t.id).startsWith('beginner-py-')
+        );
+      }
 
       if (!state.expandedPhases[trackId]) state.expandedPhases[trackId] = {};
-      state.expandedPhases[trackId][CUSTOM_EXTRA_PHASE_ID] = true;
+      state.expandedPhases[trackId]['beg-p1'] = true;
 
       saveState();
       closeModal('beginnerModal');
       renderAll();
+      showToast('Switched to Beginner Roadmap! Python + CampusX phases are now at the top.', 'success');
+    });
+  }
 
-      if (addedCount > 0) {
-        showToast(`Added ${addedCount} beginner steps to your tracker!`, 'success');
-      } else {
-        showToast('Beginner steps are already in your tracker.', 'info');
-      }
+  if (els.switchToAdvancedBtn) {
+    els.switchToAdvancedBtn.addEventListener('click', () => {
+      state.beginnerMode = false;
+      if (!state.expandedPhases.pythonAi) state.expandedPhases.pythonAi = {};
+      state.expandedPhases.pythonAi['py-p1'] = true;
+      saveState();
+      renderAll();
+      showToast('Switched back to Advanced Roadmap!', 'success');
     });
   }
 
