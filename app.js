@@ -60,10 +60,24 @@
     const defaults = createDefaultState();
     if (!raw || typeof raw !== 'object') return defaults;
 
+    const rawPyCustom = Array.isArray(raw.customTopics?.pythonAi) ? raw.customTopics.pythonAi : [];
+    const hasLegacyBeginnerItems = rawPyCustom.some((t) => String(t?.id).startsWith('beginner-py-'));
+    const cleanedPyCustom = rawPyCustom.filter((t) => !String(t?.id).startsWith('beginner-py-'));
+
+    const beginnerMode =
+      typeof raw.beginnerMode === 'boolean' ? raw.beginnerMode : hasLegacyBeginnerItems;
+
+    const expandedPy = isPlainObject(raw.expandedPhases?.pythonAi)
+      ? { ...raw.expandedPhases.pythonAi }
+      : { 'py-p1': true };
+    if (beginnerMode && !expandedPy['beg-p1']) {
+      expandedPy['beg-p1'] = true;
+    }
+
     return {
       activeTrack: raw.activeTrack === 'pythonAi' ? 'pythonAi' : 'systemDesign',
       theme: raw.theme === 'light' ? 'light' : 'dark',
-      beginnerMode: Boolean(raw.beginnerMode),
+      beginnerMode,
       completed: {
         systemDesign: isPlainObject(raw.completed?.systemDesign) ? { ...raw.completed.systemDesign } : {},
         pythonAi: isPlainObject(raw.completed?.pythonAi) ? { ...raw.completed.pythonAi } : {}
@@ -74,15 +88,13 @@
       },
       customTopics: {
         systemDesign: Array.isArray(raw.customTopics?.systemDesign) ? raw.customTopics.systemDesign : [],
-        pythonAi: Array.isArray(raw.customTopics?.pythonAi) ? raw.customTopics.pythonAi : []
+        pythonAi: cleanedPyCustom
       },
       expandedPhases: {
         systemDesign: isPlainObject(raw.expandedPhases?.systemDesign)
           ? { ...raw.expandedPhases.systemDesign }
           : { 'sd-p1': true },
-        pythonAi: isPlainObject(raw.expandedPhases?.pythonAi)
-          ? { ...raw.expandedPhases.pythonAi }
-          : { 'py-p1': true }
+        pythonAi: expandedPy
       }
     };
   }
