@@ -157,6 +157,25 @@
       </div>
     </section>
 
+    <!-- Beginner Context Banner (Shown on Python & Agentic AI Plan tab) -->
+    <section class="beginner-banner hidden" id="beginnerBanner" aria-label="Track Context &amp; Beginner Guide">
+      <div class="beginner-banner-text">
+        <p class="beginner-banner-title">About This Track</p>
+        <p class="beginner-banner-desc">
+          This roadmap was built for <strong>Vedant</strong>, who already has hands-on experience with
+          <strong>RAG, LangChain, LangGraph, and Vector Databases</strong>, and is using this plan to master
+          <strong>agentic memory, evals, guardrails, and production agent patterns</strong>.
+          If you're starting from scratch, follow the beginner path first — or reach out to Vedant on
+          <strong>@VedzVisuals</strong> if you're stuck or unsure.
+        </p>
+      </div>
+      <div class="beginner-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="openBeginnerModalBtn">
+          Beginner? View Prerequisite Path
+        </button>
+      </div>
+    </section>
+
     <!-- Main Curriculum Accordions -->
     <main class="roadmap-main" id="phasesContainer" aria-live="polite"></main>
 
@@ -314,6 +333,54 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="resetModal">Cancel</button>
           <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beginner Prerequisite Roadmap Modal -->
+  <div class="modal-backdrop hidden" id="beginnerModal" role="dialog" aria-modal="true" aria-labelledby="beginnerModalTitle">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="beginnerModalTitle">Beginner Prerequisite Roadmap (3–4 Weeks)</h2>
+        <button type="button" class="modal-close" data-close-modal="beginnerModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body beginner-modal-body">
+        <p class="modal-hint">
+          New to Python, RAG, or Agents? Complete these steps <strong>before</strong> jumping into Phase 2 of the Agentic AI track.
+        </p>
+
+        <div class="beginner-section">
+          <h3>1. Python Basics to LLM-Ready Python (Weeks 1–2)</h3>
+          <ul class="beginner-list">
+            <li><strong>Week 1 — Core Foundations:</strong> Variables &amp; data types, <code>if/else</code> &amp; loops, functions, lists, tuples, sets, dictionaries, f-strings, and list/dict comprehensions.</li>
+            <li><strong>Week 2 — Data &amp; API Essentials for RAG/LLMs:</strong> File I/O (<code>with open</code>), JSON parsing (<code>json.loads</code> / <code>.get()</code>), <code>try/except</code> error handling, <code>venv</code> + <code>pip</code>, <code>.env</code> secrets (<code>python-dotenv</code>), REST APIs (<code>requests</code> / <code>httpx</code>), Type Hints + Pydantic <code>BaseModel</code>, and basic <code>async/await</code>.</li>
+          </ul>
+        </div>
+
+        <div class="beginner-section">
+          <h3>2. LangChain &amp; RAG — CampusX Playlist (Week 3)</h3>
+          <ul class="beginner-list">
+            <li>Watch <strong>CampusX — "Generative AI using LangChain"</strong> on <a href="https://www.youtube.com/@campusx-official/playlists" target="_blank" rel="noopener noreferrer">YouTube (@campusx-official) ↗</a>.</li>
+            <li><strong>Verified — RAG is included in this playlist:</strong> Covers LLM/Chat models, Prompt Templates, Structured Output, Chains &amp; Runnables, <strong>Document Loaders, Text Splitters, Embeddings, Vector Stores (FAISS / Chroma), Retrievers</strong>, and building an end-to-end <strong>RAG Chatbot</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="beginner-section">
+          <h3>3. LangGraph &amp; Mini Project — CampusX Playlist (Week 4)</h3>
+          <ul class="beginner-list">
+            <li>Watch <strong>CampusX — "Agentic AI using LangGraph"</strong> on <a href="https://www.youtube.com/@campusx-official/playlists" target="_blank" rel="noopener noreferrer">YouTube (@campusx-official) ↗</a> (StateGraphs, sequential/conditional/iterative workflows, persistence, memory, tool calling &amp; HITL).</li>
+            <li><strong>Short Capstone Project:</strong> Build a <strong>PDF / Docs RAG Assistant</strong> or a <strong>Multi-Step Research Agent</strong> using LangChain + Vector DB + LangGraph, and push it to GitHub.</li>
+          </ul>
+        </div>
+
+        <div class="beginner-contact-box">
+          Stuck anywhere or unsure where to start? Reach out to Vedant on <strong>@VedzVisuals</strong>.
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="beginnerModal">Close</button>
+          <button type="button" class="btn btn-primary" id="addBeginnerStepsBtn">+ Add Beginner Steps to My Tracker</button>
         </div>
       </div>
     </div>

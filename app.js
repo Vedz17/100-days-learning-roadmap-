@@ -154,6 +154,11 @@
     resetModal: document.getElementById('resetModal'),
     confirmResetBtn: document.getElementById('confirmResetBtn'),
 
+    beginnerBanner: document.getElementById('beginnerBanner'),
+    openBeginnerModalBtn: document.getElementById('openBeginnerModalBtn'),
+    beginnerModal: document.getElementById('beginnerModal'),
+    addBeginnerStepsBtn: document.getElementById('addBeginnerStepsBtn'),
+
     toastContainer: document.getElementById('toastContainer')
   };
 
@@ -275,6 +280,10 @@
     els.tabSystemDesign.setAttribute('aria-selected', String(isSD));
     els.tabPythonAi.classList.toggle('active', !isSD);
     els.tabPythonAi.setAttribute('aria-selected', String(!isSD));
+
+    if (els.beginnerBanner) {
+      els.beginnerBanner.classList.toggle('hidden', isSD);
+    }
 
     els.trackSubtitle.textContent = trackMeta.subtitle;
 
@@ -931,6 +940,137 @@
   els.openAddModalHeaderBtn.addEventListener('click', () => {
     openCustomModal({ trackId: state.activeTrack });
   });
+
+  const BEGINNER_PREREQ_STEPS = [
+    {
+      id: 'beginner-py-1',
+      week: 'Pre-W1',
+      title: 'Python Basics: Variables, Types, Conditionals & Loops',
+      task: 'Practice if/elif/else, for/while loops, and basic input/output drills.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-2',
+      week: 'Pre-W1',
+      title: 'Python Functions, Scope & String Formatting (f-strings)',
+      task: 'Write reusable functions with default args and clean prompt-template f-strings.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-3',
+      week: 'Pre-W1',
+      title: 'Core Data Structures: Lists, Tuples, Sets & Dictionaries',
+      task: 'Master list/dict comprehensions and nested dictionary lookups for JSON payloads.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-4',
+      week: 'Pre-W2',
+      title: 'File I/O, JSON Parsing & Error Handling (try/except)',
+      task: 'Read/write .txt and .json files with context managers and safe .get() extraction.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-5',
+      week: 'Pre-W2',
+      title: 'Virtual Environments (venv), pip & .env Secrets',
+      task: 'Create an isolated venv, manage requirements.txt, and load API keys via python-dotenv.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-6',
+      week: 'Pre-W2',
+      title: 'LLM-Ready Python: REST APIs, Type Hints, Pydantic & Async Basics',
+      task: 'Call an HTTP API with requests/httpx, validate responses with Pydantic, and test async/await.',
+      source: 'Beginner Python'
+    },
+    {
+      id: 'beginner-py-7',
+      week: 'Pre-W3',
+      title: 'CampusX LangChain (Part 1): Models, Prompts, Structured Output & Chains',
+      task: 'Watch CampusX "Generative AI using LangChain" foundations and build runnable chains.',
+      source: 'CampusX LangChain'
+    },
+    {
+      id: 'beginner-py-8',
+      week: 'Pre-W3',
+      title: 'CampusX LangChain (Part 2): Document Loaders, Splitters & Embeddings',
+      task: 'Load PDFs/text, split chunks with RecursiveCharacterTextSplitter, and generate embeddings.',
+      source: 'CampusX LangChain'
+    },
+    {
+      id: 'beginner-py-9',
+      week: 'Pre-W3',
+      title: 'CampusX LangChain (Part 3): Vector Stores (FAISS/Chroma), Retrievers & RAG',
+      task: 'Build an end-to-end RAG chatbot from the CampusX LangChain playlist.',
+      source: 'CampusX LangChain'
+    },
+    {
+      id: 'beginner-py-10',
+      week: 'Pre-W4',
+      title: 'CampusX LangGraph (Part 1): StateGraph, Sequential & Conditional Workflows',
+      task: 'Watch CampusX "Agentic AI using LangGraph" and build stateful graph flows.',
+      source: 'CampusX LangGraph'
+    },
+    {
+      id: 'beginner-py-11',
+      week: 'Pre-W4',
+      title: 'CampusX LangGraph (Part 2): Persistence, Memory, Tool Calling & HITL',
+      task: 'Add checkpoint persistence, tool nodes, and human-in-the-loop interrupts.',
+      source: 'CampusX LangGraph'
+    },
+    {
+      id: 'beginner-py-12',
+      week: 'Pre-W4',
+      title: 'Beginner Capstone Project: PDF RAG Assistant or Multi-Step Agent',
+      task: 'Combine LangChain RAG + Vector DB + LangGraph into a mini project and push to GitHub.',
+      source: 'Beginner Project'
+    }
+  ];
+
+  if (els.openBeginnerModalBtn) {
+    els.openBeginnerModalBtn.addEventListener('click', () => {
+      els.beginnerModal.classList.remove('hidden');
+    });
+  }
+
+  if (els.addBeginnerStepsBtn) {
+    els.addBeginnerStepsBtn.addEventListener('click', () => {
+      const trackId = 'pythonAi';
+      if (!state.customTopics[trackId]) state.customTopics[trackId] = [];
+      const existingIds = new Set(state.customTopics[trackId].map((t) => t.id));
+
+      let addedCount = 0;
+      BEGINNER_PREREQ_STEPS.forEach((step, idx) => {
+        if (!existingIds.has(step.id)) {
+          state.customTopics[trackId].push({
+            id: step.id,
+            day: `B${idx + 1}`,
+            week: step.week,
+            phaseId: CUSTOM_EXTRA_PHASE_ID,
+            title: step.title,
+            task: step.task,
+            source: step.source,
+            isRevision: false
+          });
+          addedCount++;
+        }
+      });
+
+      if (!state.expandedPhases[trackId]) state.expandedPhases[trackId] = {};
+      state.expandedPhases[trackId][CUSTOM_EXTRA_PHASE_ID] = true;
+
+      saveState();
+      closeModal('beginnerModal');
+      renderAll();
+
+      if (addedCount > 0) {
+        showToast(`Added ${addedCount} beginner steps to your tracker!`, 'success');
+      } else {
+        showToast('Beginner steps are already in your tracker.', 'info');
+      }
+    });
+  }
 
   els.searchInput.addEventListener('input', () => {
     uiState.search = els.searchInput.value;
